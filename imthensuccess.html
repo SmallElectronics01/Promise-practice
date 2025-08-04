@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const promise = new
+        Promise((resolve, rejiect) => {
+            setTimeout(() => {
+                resolve("操作成功");
+            }, 1000);
+        });
+        
+        promise.then(
+            (value) => {
+                console.log("成功结果：", value);
+                return value + "，已处理";
+            },
+            (reason) => {
+                console.log("失败原因：", reason.message);
+            }
+        ).then(
+            (newvalue) => {
+                console.log("链式处理结果：",newvalue);                               
+            }
+        );
+        
+        Promise.resolve(197)
+            .then()
+            .then(null)
+            .then(value => {
+                console.log("值穿透结果：", value);
+            });
+    </script>
+</body>
+</html>

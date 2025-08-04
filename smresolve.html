@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 传入Promise
+        const existingPromise = new
+        Promise((resolve) => {
+            setTimeout(() => {
+                resolve("已存在的Promise");
+            }, 1000);
+        });
+        Promise.resolve(existingPromise)
+            .then(value => {
+                console.log("传入Promise的结果：", value);
+            });
+
+        // 传入thenable对象（模拟其他库的Promise）
+        const thenable = {
+            then: (resolve) =>  {
+                setTimeout(() => {
+                    resolve("thenable对象的结果");
+                }, 1000);
+            }
+        };
+        Promise.resolve(thenable)
+            .then(value => {
+                console.log("thenable处理结果：", value);
+            });
+    </script>
+</body>
+</html>

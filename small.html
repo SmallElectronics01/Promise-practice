@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 所有的Promise都成功
+        const promise1 = Promise.resolve(1);
+        const promise2 = new Promise(resolve => {
+            setTimeout(() => resolve(2), 1000)
+        });
+        const promise3 = new Promise(resolve => {
+            setTimeout(() => resolve(3), 2000)
+        });
+        Promise.all([promise1, promise2, promise3])
+            .then(results => {
+                console.log("all成功结果：", results);               
+            })
+            .catch(reason => {
+                console.log("all错误原因：", reason.message);
+            })
+
+        // 有一个Promise失败
+        const promise4 = Promise.resolve(4);
+        const promise5 = new Promise((resolve,reject) => {
+            setTimeout(() => {
+                reject(new Error("promise5失败"))
+            }, 1000)
+        });
+        const promise6 = new Promise(resolve => {
+            setTimeout(() => resolve(6), 2000)
+        });
+        Promise.all([promise4, promise5, promise6])
+            .then(results => {
+                console.log("all成功结果：", results);               
+            })
+            .catch(reason => {
+                console.log("all错误原因：", reason.message);
+            })
+    </script>
+</body>
+</html>
